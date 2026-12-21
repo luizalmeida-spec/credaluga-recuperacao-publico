@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CredAluga | Recuperação — Resumo do mês</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2E45; --navy-soft:#1B4A69; --bg:#DDE4EA; --surface:#FFFFFF; --surface-alt:#F4F7F9;
+  --line:#E3EAF0; --text:#0B2E45; --text-soft:#5A6B7A;
+  --cyan-1:#00C1E8; --cyan-2:#66D9F2; --cyan-3:#00A1E8; --grey-light:#F0F0F0;
+  --pos:#2E9E5B; --neg:#E2574C; --amber:#F28C28;
+  --verde:#2E9E5B; --azul:#2F6FD1; --amarelo:#D6A400;
+  --radius:14px; --shadow:0 2px 10px rgba(11,46,69,.08);
+  --font:'Poppins','Montserrat','Jost','Century Gothic','Questrial','Trebuchet MS',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);font-family:var(--font);font-weight:300;color:var(--text);-webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 56px}
+.header{position:relative;overflow:hidden;border-radius:var(--radius);
+  background:linear-gradient(120deg,var(--navy) 0%,var(--navy-soft) 100%);color:#fff;padding:26px 30px}
+.header .rail{display:flex;justify-content:space-between;gap:16px;font-size:9.5px;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:16px;flex-wrap:wrap}
+.header h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.header h1 .light{font-weight:300}
+.header p{margin:6px 0 0;font-weight:300;font-size:13px;color:rgba(255,255,255,.8);max-width:74ch}
+.janelas{position:absolute;inset:0;pointer-events:none}
+.janelas svg{position:absolute;stroke:var(--cyan-1);fill:none;stroke-width:2;stroke-linejoin:round}
+.j1{width:200px;top:-42px;right:60px;opacity:.28;transform:rotate(-6deg)}
+.j2{width:270px;top:-28px;right:-70px;opacity:.18;transform:rotate(4deg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--surface);border-radius:10px;box-shadow:var(--shadow);padding:11px 13px;border-top:3px solid var(--line)}
+.kpi.total{border-top-color:var(--navy)} .kpi.verde{border-top-color:var(--verde)}
+.kpi.azul{border-top-color:var(--azul)} .kpi.amarelo{border-top-color:var(--amarelo)}
+.kpi .titulo{font-size:11px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.kpi .titulo .pct{font-size:14px;font-weight:700}
+.kpi .valor-principal{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .valor-principal .de{font-size:11px;font-weight:400;color:var(--text-soft)}
+.kpi .linha{display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-soft);padding:2px 0}
+.kpi .linha b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.barra-bg{background:var(--surface-alt);border-radius:4px;height:5px;width:100%;overflow:hidden;margin-top:6px}
+.barra-fill{height:100%;border-radius:4px}
+.panel{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-top:14px}
+.panel h2{margin:0 0 2px;font-size:15.5px;font-weight:700}
+.panel h2 .light{font-weight:300}
+.panel .sub{margin:0 0 12px;font-size:11.5px;color:var(--text-soft)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10.5px;color:var(--text-soft);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--surface-alt);font-size:9px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text-soft);text-align:center;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.grp{text-align:center;color:#fff;border-bottom:none;font-size:10.5px}
+th.grp.verde{background:var(--verde)} th.grp.azul{background:var(--azul)} th.grp.amarelo{background:var(--amarelo)} th.grp.total{background:var(--navy)}
+th:first-child,td:first-child{text-align:center;position:sticky;left:0;background:var(--surface-alt);z-index:2;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even) td{background:#FBFCFD}
+tbody tr:nth-child(even) td:first-child{background:#F4F7F9}
+tr.hoje td{background:#FFF3E0!important}
+tr.hoje td:first-child{background:#FDE7C4!important}
+tr.previsto td{color:#A7B2BC}
+tr.previsto td:first-child{color:var(--text-soft)}
+tfoot td{font-weight:700;border-top:2px solid var(--navy);border-bottom:none;background:var(--surface-alt)}
+.note{background:#FFF8E1;border-left:3px solid #E8C55A;border-radius:0 10px 10px 0;
+  padding:12px 16px;margin-top:14px;font-size:11.5px;line-height:1.5}
+.foot{margin-top:18px;font-size:10.5px;color:var(--text-soft);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="janelas">
+      <svg class="j1" viewBox="0 0 200 170"><path d="M14 26q0-9 9-10L168 4q9-1 9 9l0 127q0 9-9 10L23 165q-9 1-9-9Z"/></svg>
+      <svg class="j2" viewBox="0 0 200 170"><path d="M14 26q0-9 9-10L168 4q9-1 9 9l0 127q0 9-9 10L23 165q-9 1-9-9Z"/></svg>
+    </div>
+    <div class="rail">
+      <span>CredAluga · Recuperação</span>
+      <span>Atualizado em 21/12/2026 às 18:10</span>
+    </div>
+    <h1>pagamento <span class="light">— realizado x previsto, por dia útil</span></h1>
+    <p>Verde (antes do desembolso), Azul (depois do desembolso), Amarelo (direto na imobiliária) — dezembro/26.</p>
+  </header>
+
+  <section class="kpis"><div class="kpi total">
+<div class="titulo"><span>Total</span><span class="pct" style="color:var(--amber)">90%</span></div>
+<div class="valor-principal">4,0M <span class="de">proj.</span></div>
+<div class="linha"><span>Meta</span><b>4,4M</b></div>
+<div class="linha"><span>Até hoje (DU 15)</span><b>3,1M</b></div>
+<div class="barra-bg"><div class="barra-fill" style="width:90.04355545454546%;background:var(--amber)"></div></div>
+</div><div class="kpi verde">
+<div class="titulo"><span>Verde</span><span class="pct" style="color:var(--neg)">79%</span></div>
+<div class="valor-principal">793K <span class="de">proj.</span></div>
+<div class="linha"><span>Meta</span><b>1,0M</b></div>
+<div class="linha"><span>Até hoje (DU 15)</span><b>619K</b></div>
+<div class="barra-bg"><div class="barra-fill" style="width:79.330945%;background:var(--neg)"></div></div>
+</div><div class="kpi azul">
+<div class="titulo"><span>Azul</span><span class="pct" style="color:var(--amber)">95%</span></div>
+<div class="valor-principal">1,8M <span class="de">proj.</span></div>
+<div class="linha"><span>Meta</span><b>1,9M</b></div>
+<div class="linha"><span>Até hoje (DU 15)</span><b>1,4M</b></div>
+<div class="barra-bg"><div class="barra-fill" style="width:94.84635684210527%;background:var(--amber)"></div></div>
+</div><div class="kpi amarelo">
+<div class="titulo"><span>Amarelo</span><span class="pct" style="color:var(--amber)">91%</span></div>
+<div class="valor-principal">1,4M <span class="de">proj.</span></div>
+<div class="linha"><span>Meta</span><b>1,5M</b></div>
+<div class="linha"><span>Até hoje (DU 15)</span><b>1,0M</b></div>
+<div class="barra-bg"><div class="barra-fill" style="width:91.10174733333332%;background:var(--amber)"></div></div>
+</div></section>
+
+  <section class="panel">
+    <h2>dezembro/26 <span class="light">acumulado por dia útil</span></h2>
+    <p class="sub">Até o DU 15 é realizado. Daí em diante, previsão (acordos já existentes + produção futura esperada, pelo prazo histórico). Linha clara = hoje.</p>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--verde)"></span>Verde</span>
+      <span><span class="dot" style="background:var(--azul)"></span>Azul</span>
+      <span><span class="dot" style="background:var(--amarelo)"></span>Amarelo</span>
+      <span style="color:#A7B2BC">texto claro = previsto</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">DU</th>
+            <th class="grp verde" colspan="2">Verde</th>
+            <th class="grp azul" colspan="2">Azul</th>
+            <th class="grp amarelo" colspan="2">Amarelo</th>
+            <th class="grp total" colspan="2">Total</th>
+          </tr>
+          <tr>
+            <th>Dia</th><th>Acum.</th>
+            <th>Dia</th><th>Acum.</th>
+            <th>Dia</th><th>Acum.</th>
+            <th>Dia</th><th>Acum.</th>
+          </tr>
+        </thead>
+        <tbody><tr class="">
+<td>1º</td>
+<td>R$ 37.669</td><td>R$ 37.669</td>
+<td>R$ 41.511</td><td>R$ 41.511</td>
+<td>R$ 106.118</td><td>R$ 106.118</td>
+<td>R$ 185.298</td><td>R$ 185.298</td>
+</tr><tr class="">
+<td>2º</td>
+<td>R$ 47.683</td><td>R$ 85.352</td>
+<td>R$ 73.914</td><td>R$ 115.424</td>
+<td>R$ 57.850</td><td>R$ 163.967</td>
+<td>R$ 179.446</td><td>R$ 364.744</td>
+</tr><tr class="">
+<td>3º</td>
+<td>R$ 22.386</td><td>R$ 107.739</td>
+<td>R$ 65.012</td><td>R$ 180.436</td>
+<td>R$ 84.657</td><td>R$ 248.624</td>
+<td>R$ 172.055</td><td>R$ 536.799</td>
+</tr><tr class="">
+<td>4º</td>
+<td>R$ 51.023</td><td>R$ 158.762</td>
+<td>R$ 114.170</td><td>R$ 294.606</td>
+<td>R$ 63.921</td><td>R$ 312.545</td>
+<td>R$ 229.114</td><td>R$ 765.913</td>
+</tr><tr class="">
+<td>5º</td>
+<td>R$ 82.159</td><td>R$ 240.921</td>
+<td>R$ 166.105</td><td>R$ 460.711</td>
+<td>R$ 97.996</td><td>R$ 410.541</td>
+<td>R$ 346.260</td><td>R$ 1.112.173</td>
+</tr><tr class="">
+<td>6º</td>
+<td>R$ 47.987</td><td>R$ 288.908</td>
+<td>R$ 57.919</td><td>R$ 518.629</td>
+<td>R$ 111.692</td><td>R$ 522.233</td>
+<td>R$ 217.597</td><td>R$ 1.329.770</td>
+</tr><tr class="">
+<td>7º</td>
+<td>R$ 44.434</td><td>R$ 333.342</td>
+<td>R$ 109.232</td><td>R$ 627.861</td>
+<td>R$ 52.757</td><td>R$ 574.990</td>
+<td>R$ 206.423</td><td>R$ 1.536.193</td>
+</tr><tr class="">
+<td>8º</td>
+<td>R$ 41.218</td><td>R$ 374.560</td>
+<td>R$ 99.596</td><td>R$ 727.457</td>
+<td>R$ 77.310</td><td>R$ 652.300</td>
+<td>R$ 218.123</td><td>R$ 1.754.316</td>
+</tr><tr class="">
+<td>9º</td>
+<td>R$ 17.119</td><td>R$ 391.679</td>
+<td>R$ 80.584</td><td>R$ 808.041</td>
+<td>R$ 59.010</td><td>R$ 711.310</td>
+<td>R$ 156.713</td><td>R$ 1.911.030</td>
+</tr><tr class="">
+<td>10º</td>
+<td>R$ 28.819</td><td>R$ 420.498</td>
+<td>R$ 135.070</td><td>R$ 943.111</td>
+<td>R$ 61.226</td><td>R$ 772.536</td>
+<td>R$ 225.115</td><td>R$ 2.136.145</td>
+</tr><tr class="">
+<td>11º</td>
+<td>R$ 50.143</td><td>R$ 470.641</td>
+<td>R$ 101.824</td><td>R$ 1.044.935</td>
+<td>R$ 42.948</td><td>R$ 815.484</td>
+<td>R$ 194.915</td><td>R$ 2.331.060</td>
+</tr><tr class="">
+<td>12º</td>
+<td>R$ 13.818</td><td>R$ 484.459</td>
+<td>R$ 45.445</td><td>R$ 1.090.380</td>
+<td>R$ 30.367</td><td>R$ 845.851</td>
+<td>R$ 89.630</td><td>R$ 2.420.690</td>
+</tr><tr class="">
+<td>13º</td>
+<td>R$ 33.828</td><td>R$ 518.287</td>
+<td>R$ 82.832</td><td>R$ 1.173.212</td>
+<td>R$ 55.539</td><td>R$ 901.390</td>
+<td>R$ 172.199</td><td>R$ 2.592.889</td>
+</tr><tr class="">
+<td>14º</td>
+<td>R$ 56.436</td><td>R$ 574.724</td>
+<td>R$ 121.826</td><td>R$ 1.295.038</td>
+<td>R$ 77.045</td><td>R$ 978.434</td>
+<td>R$ 255.308</td><td>R$ 2.848.197</td>
+</tr><tr class="hoje">
+<td>15º</td>
+<td>R$ 44.397</td><td>R$ 619.120</td>
+<td>R$ 134.035</td><td>R$ 1.429.073</td>
+<td>R$ 47.798</td><td>R$ 1.026.233</td>
+<td>R$ 226.230</td><td>R$ 3.074.426</td>
+</tr><tr class="previsto">
+<td>16º</td>
+<td>R$ 23.687</td><td>R$ 642.808</td>
+<td>R$ 51.024</td><td>R$ 1.480.098</td>
+<td>R$ 82.183</td><td>R$ 1.108.415</td>
+<td>R$ 156.894</td><td>R$ 3.231.320</td>
+</tr><tr class="previsto">
+<td>17º</td>
+<td>R$ 33.348</td><td>R$ 676.155</td>
+<td>R$ 65.319</td><td>R$ 1.545.417</td>
+<td>R$ 64.065</td><td>R$ 1.172.480</td>
+<td>R$ 162.732</td><td>R$ 3.394.052</td>
+</tr><tr class="previsto">
+<td>18º</td>
+<td>R$ 44.233</td><td>R$ 720.388</td>
+<td>R$ 105.937</td><td>R$ 1.651.353</td>
+<td>R$ 47.798</td><td>R$ 1.220.278</td>
+<td>R$ 197.967</td><td>R$ 3.592.020</td>
+</tr><tr class="previsto">
+<td>19º</td>
+<td>R$ 33.396</td><td>R$ 753.785</td>
+<td>R$ 69.131</td><td>R$ 1.720.484</td>
+<td>R$ 82.183</td><td>R$ 1.302.461</td>
+<td>R$ 184.710</td><td>R$ 3.776.729</td>
+</tr><tr class="previsto">
+<td>20º</td>
+<td>R$ 39.525</td><td>R$ 793.309</td>
+<td>R$ 81.597</td><td>R$ 1.802.081</td>
+<td>R$ 64.065</td><td>R$ 1.366.526</td>
+<td>R$ 185.187</td><td>R$ 3.961.916</td>
+</tr></tbody>
+        <tfoot><tr><td>Fecham.</td>
+<td></td><td>R$ 793.309</td>
+<td></td><td>R$ 1.802.081</td>
+<td></td><td>R$ 1.366.526</td>
+<td></td><td>R$ 3.961.916</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Como projetamos os dias a vencer.</strong> Somamos (1) os acordos já existentes com vencimento futuro, pela taxa calibrada de cada prazo, e (2) uma estimativa de produção futura — a média histórica de quanto se fecha por dia útil, distribuída pelos mesmos prazos e taxas. Amarelo usa média diária simples, fora desse modelo.
+  </div>
+
+  <div class="foot">Fonte: Metabase/Databricks, CredAluga Databricks Aws · views.siscobra_pagamentos, views.siscobra_provisionamento, views.inadimplencia_oficial · Uso interno. Página atualizada automaticamente, sem necessidade de acesso ao Claude.</div>
+</div>
+</body>
+</html>
